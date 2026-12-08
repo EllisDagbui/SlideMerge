@@ -1,0 +1,6 @@
+{
+  "name": "PPTX Merger",
+  "description": "Combine multiple PPTX presentation files into a single consolidated PPTX or PDF document.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

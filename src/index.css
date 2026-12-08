@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Print Styles for Slide to PDF conversion */
+@media print {
+  /* Hide all main app content during printing */
+  #root > :not(.print-only),
+  .no-print {
+    display: none !important;
+  }
+
+  /* Only show the print container */
+  .print-only {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    background: #090d16 !important; /* Dark Cosmic Slate theme background for slides! */
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body {
+    background: #090d16 !important;
+    color: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-slide-page {
+    width: 11in !important;
+    height: 6.1875in !important; /* 16:9 ratio landscape */
+    page-break-after: always !important;
+    break-after: page !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: 1.2in !important;
+    position: relative !important;
+    background: #0f172a !important; /* Elegant dark slate background for PDF slides */
+    color: #f8fafc !important;
+    border: none !important;
+    overflow: hidden !important;
+  }
+
+  .print-slide-title {
+    font-size: 32pt !important;
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.04em !important;
+    line-height: 1.2 !important;
+    margin-bottom: 0.4in !important;
+    color: #38bdf8 !important; /* Light sky blue accent */
+    border-bottom: 2px solid #334155 !important;
+    padding-bottom: 0.2in !important;
+  }
+
+  .print-slide-body {
+    font-size: 18pt !important;
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    line-height: 1.6 !important;
+    color: #cbd5e1 !important;
+    flex-grow: 1 !important;
+  }
+
+  .print-slide-bullet {
+    margin-bottom: 12pt !important;
+    position: relative !important;
+    padding-left: 20pt !important;
+  }
+
+  .print-slide-bullet::before {
+    content: "•" !important;
+    position: absolute !important;
+    left: 0 !important;
+    color: #38bdf8 !important;
+    font-weight: bold !important;
+  }
+
+  .print-slide-footer {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    font-size: 10pt !important;
+    font-family: "JetBrains Mono", monospace !important;
+    color: #64748b !important;
+    border-top: 1px solid #1e293b !important;
+    padding-top: 0.15in !important;
+  }
+}
+
+/* Custom Web Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0f19;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
